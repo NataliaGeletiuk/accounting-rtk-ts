@@ -1,19 +1,19 @@
 import {useState} from "react";
 
-const ChangePassword = () => {
+interface ChangePasswordProps {
+    close: () => void;
+}
+
+const ChangePassword = ({close}:ChangePasswordProps) => {
     const [oldPassword, setOldPassword] = useState('');
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
 
 
     function handleClickSave() {
-        //TODO: Implement change password save and close logic
+        //TODO: Implement change password save logic
         alert('Password updated');
-    }
-
-    function handleClickClose() {
-        //TODO: Implement  change password close without save logic
-        alert('ChangePassword closed');
+        close();
     }
 
     function handleClickClear() {
@@ -43,7 +43,7 @@ const ChangePassword = () => {
             </label>
 
             <button onClick={handleClickSave}>Save and close</button>
-            <button onClick={handleClickClose}>Close without save</button>
+            <button onClick={close}>Close without save</button>
             <button onClick={handleClickClear}>Clear</button>
         </>
     )

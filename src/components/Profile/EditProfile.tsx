@@ -1,18 +1,19 @@
 import {useState} from "react";
 
-const EditProfile = () => {
+interface EditProfileProps {
+    close: () => void;
+}
+
+const EditProfile = ({close}: EditProfileProps) => {
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
 
     function handleClickSave() {
-        //TODO: Implement edit profile save and close logic
+        //TODO: Implement edit profile save  logic
         alert('EditProfile updated');
+        close();
     }
 
-    function handleClickClose() {
-        //TODO: Implement edit profile close without save logic
-        alert('EditProfile closed');
-    }
 
     function handleClickClear() {
         setFirstName('');
@@ -34,7 +35,7 @@ const EditProfile = () => {
             </label>
 
             <button onClick={handleClickSave}>Save and close</button>
-            <button onClick={handleClickClose}>Close without save</button>
+            <button onClick={close}>Close without save</button>
             <button onClick={handleClickClear}>Clear</button>
         </>
     );
